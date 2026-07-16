@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ| MILO Việt Nam</title>
+<style>
+  * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+          body {
+              background-color: #f8f8f8;
+          }
+          .header {
+              background-color: #13793a;
+              color: #fff;
+              overflow: hidden;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              z-index: 1000;
+          }
+          .container {
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+          .logo {
+              width: 100px;
+              float: left;
+              margin-right: 20px;
+          }
+          .main-menu {
+              float: right;
+              padding: 10px;
+          }
+          .main-menu ul {
+              list-style: none;
+              margin: 0;
+              padding: 0;
+          }
+          .main-menu ul li {
+              float: left;
+              margin: 0 15px;
+              padding: 10px 0;
+          }
+          .main-menu a {
+              color: #fff;
+              text-decoration: none;
+              font-weight: 900;
+              font-size: 22px;
+              display: block;
+              padding: 10px;
+          }
+          .header-shopping {
+              float: right;
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              padding: 10px 0;
+          }
+          .shopping img, .account-icon img {
+              width: 30px;
+          }
+          .account-icon {
+              position: relative;
+          }
+          .banner {
+              padding-top: 100px;
+              text-align: center;
+              clear: both;
+          }
+          .banner img {
+              width: 100%;
+              height: auto;
+          }
+          .banner h1 {
+              font-size: 50px;
+              margin: 20px 0;
+              color: #13793a;
+              top: 0;
+          }
+          
+          .thanhPhan {
+              text-align: center;
+              padding: 20px;
+              background:rgb(231, 230, 230);
+          }
+          .thanhPhan .text{
+              font-size: 35px;
+              margin: 30px;
+          }
+          .thanhPhanChinh {
+              display: flex;
+              justify-content: center;
+              gap: 30px;
+              margin: 50px 0;
+          }
+          .TP {
+              width: 300px;
+              text-align: left;
+              display: flex;
+              align-items: center;
+              gap: 10px;
+          }
+          .TP img {
+              width: 70px;
+              
+          }
+          .TP .noiDung h3 {
+              font-size: 18px;
+              color: #13793a;
+          }
+          .thanhPhan .button {
+              display: inline-block;
+              padding: 10px 20px;
+              background: #13793a;
+              color: #fff;
+              text-decoration: none;
+              border-radius: 5px;
+              margin: 20px;
+          }
+          .congThuc img{
+            width: 100%;
+          }
+
+          .footer {
+              background: #13793a;
+              color: #fff;
+              /* padding: 20px; */
+              text-align: left;
+              clear: both;
+          }
+          .footer-container {
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+          .footer-container ul {
+              list-style: none;
+              margin: 0;
+              padding: 0;
+          }
+          .footer-logo {
+              width: 100px;
+              float: left;
+              margin: 20px;
+          }
+          .footer-1, .footer-2, .footer-3 {
+              float: left;
+              width: 25%;
+              padding: 20px 20px;
+              margin: 10px;
+          }
+          .footer a {
+              color: #fff;
+              text-decoration: none;
+              display: block;
+              margin: 5px 0;
+          }
+          .footer-3 h3 {
+              margin-bottom: 10px;
+              font-size: 16px;
+          }
+          .link a {
+              display: block;
+              margin: 5px 0;
+              font-size: 10px;
+          }
+          .thongTin {
+              clear: both;
+              padding-top: 20px;
+              text-align: right;
+              font-size: 14px;
+              background: white;
+          }
+          .thongTin p {
+              margin: 5px 0;
+              color: darkgray;
+          }
+      </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+        <a href="trangchu.php" class="logo-container">
+            <img src="/img/logo.png" alt="Milo Logo" class="logo" />
+        </a>
+        <div class="main-menu">
+            <ul>
+                <li><a href="trangchu.php" class="nav">TRANG CHỦ</a></li>
+                <li><a href="danhsach.php" class="nav">GIA ĐÌNH MILO</a></li>
+                <li><a href="lienhe.php" class="nav">LIÊN HỆ</a></li>
+                <li><div class="shopping">
+                        <a href="#" title="Giỏ hàng"><img src="/img/Giỏ hàng.png" alt="Giỏ hàng"></a>
+                    </div>
+                </li>
+                <li>
+                    <div class="account-icon">
+                        <a href="#" title="Tài khoản"><img src="/img/user.png" alt="User"></a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+  <div class="banner">
+    <img src="/img/banner-home.png" alt="banner" />
+  </div>
+
+
+  <div class="thanhPhan">
+    <h2>
+        <div class="text">
+            <i>3 THÀNH PHẦN TỰ NHIÊN CHÍNH<br>CỦA MILO</i>
+        </div>
+    </h2>
+    <div class="thanhPhanChinh">
+        <div class="TP">
+            <img src="/img/Home-3-1.png" alt="Lua" />
+            <div class="noiDung">
+                <h3>MẦM LÚA MẠCH NGUYÊN CÁM</h3>
+                <p>Cung cấp nguồn năng lượng bền bỉ cho việc học tập, chơi thể thao và các hoạt động thể chất của con.</p>
+            </div>
+        </div>
+        <div class="TP">
+            <img src="/img/Home-3-2.png" alt="Sua" />
+            <div class="noiDung">
+                <h3>BỘT SỮA</h3>
+                <p>Bổ sung protein, vitamin và khoáng chất cần thiết cho con. Phần canh đỏ, bột sữa có gộp phấn tạo nên vị kem độc trưng của MILO.</p>
+            </div>
+        </div>
+        <div class="TP">
+            <img src="/img/Home-3-3.png" alt="Cacao" />
+            <div class="noiDung">
+                <h3>BỘT CACAO</h3>
+                <p>Quy trình lên men, rang, tách vỏ và xay thành bột cacao được đảm bảo mùi vị thuần chất cho con.</p>
+            </div>
+        </div>
+    </div>
+    <a href="#" class="button">Tìm Hiểu Thêm</a>
+</div>
+
+<div class="congThuc">
+  <img src="/img/Tổng Hợp Công Thức.png" alt="Tổng hợp công thức pha MILO"/>
+</div>
+       <!-- Footer -->
+       <footer class="footer">
+        <div class="footer-container">
+            <img src="/img/logo.png" alt="Milo Logo" class="footer-logo" />
+            <div class="footer-1">
+                <ul>
+                    <li><a href="danhsach.php">THÀNH VIÊN GIA ĐÌNH MILO</a></li>
+                    <li><a href="#">DINH DƯỠNG TRONG MILO</a></li>
+                    <li><a href="#">CÔNG THỨC PHA MILO NGON NHƯ Ý</a></li>
+                    <li><a href="#">NĂNG ĐỘNG VIỆT NAM</a></li>
+                    <li><a href="#">MILO SPORTIFY</a></li>
+                </ul>
+            </div>
+            <div class="footer-2">
+                <ul>
+                    <li><a href="#">CÂU CHUYỆN MILO</a></li>
+                    <li><a href="#">TIN TỨC MỚI</a></li>
+                    <li><a href="#">CÂU HỎI THƯỜNG GẶP</a></li>
+                </ul>
+            </div>
+            <div class="footer-3">
+                <h3>KẾT NỐI VỚI CHÚNG TÔI</h3>
+                <div class="link">
+                    <a href="lienhe.php">LIÊN HỆ</a>
+                    <a href="#">ĐIỀU KHOẢN SỬ DỤNG</a>
+                    <a href="#">THÔNG BÁO VỀ COOKIES</a>
+                    <a href="#">THÔNG BÁO VỀ QUYỀN RIÊNG TƯ</a>
+                </div>
+            </div>
+        </div>
+        <div class="thongTin">
+            <p>Copyright 2021 © Nestlé. All rights reserved</p>
+            <p>
+                Thực phẩm bổ sung Thức uống lúa mạch NESTLÉ MILO<br>
+                Thực phẩm bổ sung Thức uống lúa mạch Nestlé MILO sữa 3 trong 1<br>
+                Thực phẩm bổ sung Sữa lúa mạch Nestlé MILO<br>
+                Thực phẩm bổ sung Sữa lúa mạch Nestlé MILO ít đường<br>
+                Thực phẩm bổ sung Thức uống lúa mạch NESTLÉ MILO (gói 1 kg)<br>
+                Thực phẩm bổ sung Sữa lúa mạch NESTLÉ MILO (210 ml)<br>
+                Thực phẩm bổ sung Sữa lúa mạch NESTLÉ MILO (lon 240 ml)<br>
+                Công ty TNHH Nestlé Việt Nam, Số 7, đường 17A, Khu công nghiệp Biên Hòa 2,<br>
+                Phường An Bình, TP. Biên Hòa, Tỉnh Đồng Nai
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

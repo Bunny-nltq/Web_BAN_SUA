@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/Giao diện admin/Quản lý sản phẩm/Sản phẩm.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+          <a href="#" class="logo-container">
+            <img src="/img/logo.png" alt="Milo Logo" class="logo" />
+          </a>
+          <div class="main-menu">
+            <ul>
+              <li><a href="#" class="nav">TRANG CHỦ</a></li>
+              <li><a href="#" class="nav">QUẢN LÝ SẢN PHẨM</a></li>
+              <li><a href="#" class="nav">QUẢN LÝ ĐƠN HÀNG</a></li>
+              <li><a href="#" class="nav">QUẢN LÝ TÀI KHOẢN</a></li>
+            </ul>
+            <li class="header-actions">
+              <div class="account-icon">
+                <a href="#" class="header-icon" title="Tài khoản">
+                  <i class="fas fa-user"></i>
+                </a>
+                <div class="account-dropdown">
+                  <div class="account-header">Tài khoản</div>
+                  <a href="/Thông tin cá nhân/Thông tin.html" class="account-option">Thông tin cá nhân</a>
+                  <a href="#" class="account-option">Đăng xuất</a>
+                </div>
+              </div>
+            </li>
+          </div>
+        </div>
+      </header>
+        <!-- Product Management Section -->
+  <main class="product-management">
+    <h1 class="management-title">Quản lý sản phẩm</h1>
+    <div class="management-controls">
+      <select class="filter-select" onchange="filterProducts()">
+        <option value="all">Tất cả danh mục</option>
+        <option value="BỔ SUNG NĂNG LƯỢNG">BỔ SUNG NĂNG LƯỢNG</option>
+        <option value="BỮA SÁNG ĐỦ CHẤT">BỮA SÁNG ĐỦ CHẤT</option>
+        <option value="ÍT ĐƯỜNG">ÍT ĐƯỜNG</option>
+      </select>
+      <button class="add-product-btn" onclick="showAddForm()">Thêm sản phẩm</button>
+    </div>
+    <div class="management-form" id="add-form">
+      <h2 class="form-title">Thêm sản phẩm mới</h2>
+      <div class="form-group">
+        <label for="add-name">Tên sản phẩm *</label>
+        <input type="text" id="add-name" required>
+      </div>
+      <div class="form-group">
+        <label for="add-category">Danh mục *</label>
+        <select id="add-category" required>
+          <option value="BỔ SUNG NĂNG LƯỢNG">BỔ SUNG NĂNG LƯỢNG</option>
+          <option value="BỮA SÁNG ĐỦ CHẤT">BỮA SÁNG ĐỦ CHẤT</option>
+          <option value="ÍT ĐƯỜNG">ÍT ĐƯỜNG</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="add-price">Giá (VND) *</label>
+        <input type="number" id="add-price" required min="0">
+      </div>
+      <div class="form-group">
+        <label for="add-stock">Số lượng trong kho *</label>
+        <input type="number" id="add-stock" required min="0">
+      </div>
+      <div class="form-group">
+        <label for="add-image">URL hình ảnh</label>
+        <input type="url" id="add-image">
+      </div>
+      <div class="form-buttons">
+        <button class="action-btn save-btn" onclick="addProduct()">Lưu</button>
+        <button class="action-btn cancel-btn" onclick="hideForms()">Hủy</button>
+      </div>
+    </div>
+    <div class="management-form" id="edit-form">
+      <h2 class="form-title">Chỉnh sửa sản phẩm</h2>
+      <input type="hidden" id="edit-id">
+      <div class="form-group">
+        <label for="edit-name">Tên sản phẩm *</label>
+        <input type="text" id="edit-name" required>
+      </div>
+      <div class="form-group">
+        <label for="edit-category">Danh mục *</label>
+        <select id="edit-category" required>
+          <option value="BỔ SUNG NĂNG LƯỢNG">BỔ SUNG NĂNG LƯỢNG</option>
+          <option value="BỮA SÁNG ĐỦ CHẤT">BỮA SÁNG ĐỦ CHẤT</option>
+          <option value="ÍT ĐƯỜNG">ÍT ĐƯỜNG</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="edit-price">Giá (VND) *</label>
+        <input type="number" id="edit-price" required min="0">
+      </div>
+      <div class="form-group">
+        <label for="edit-stock">Số lượng trong kho *</label>
+        <input type="number" id="edit-stock" required min="0">
+      </div>
+      <div class="form-group">
+        <label for="edit-image">URL hình ảnh</label>
+        <input type="url" id="edit-image">
+      </div>
+      <div class="form-buttons">
+        <button class="action-btn save-btn" onclick="updateProduct()">Lưu</button>
+        <button class="action-btn cancel-btn" onclick="hideForms()">Hủy</button>
+      </div>
+    </div>
+    <table class="management-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Hình ảnh</th>
+          <th>Tên sản phẩm</th>
+          <th>Danh mục</th>
+          <th>Giá</th>
+          <th>Kho</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="product-table">
+        <!-- Populated by JavaScript -->
+      </tbody>
+    </table>
+  </main>
+      <!-- Footer -->
+     <footer class="footer">
+    </footer>
+    <script type="module" src="/Giao diện admin/Quản lý sản phẩm/Sản phẩm.js"></script>
+</body>
+</html>

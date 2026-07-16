@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết sản phẩm</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" href="https://ext.same-assets.com/1860449738/2478383486.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./Chi tiết sản phẩm.css" />
+</head>
+<body>
+ <!-- Header -->
+ <header class="header">
+  <div class="container header-container">
+    <a href="#" class="logo-container">
+      <img src="/img/logo.png" alt="Milo Logo" class="logo" />
+    </a>
+
+    <!-- MENU NGANG CHÍNH -->
+    <div class="main-menu">
+      <ul>
+        <li><a href="/Trang chủ/Trang chủ.html" class="nav">TRANG CHỦ</a></li>
+        <li>
+          <a href="#" class="nav">GIA ĐÌNH MILO</a>
+          <!-- MEGA MENU 3 CỘT -->
+          <div class="mega-menu">
+            <!-- KHU VỰC HIỂN THỊ HÌNH ẢNH -->
+            <div class="image-container">
+              <img src="/img/logo.png" alt="Product Image" id="mega-menu-image">
+            </div>
+            <!-- CỘT 1: MENU PHỤ 1 -->
+            <div class="submenu-1">
+              <ul>
+                <li><a href="#">Bổ sung năng lượng</a>
+                    <!-- CỘT 2: MENU PHỤ 2 -->
+                    <div class="submenu-2">
+                      <ul><li><a href="#" data-image="/img/Product/BSNL-teen x2 protein canxi(lon).png">MILO Teen x2 protein canxin (lon)</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL- uống liền 110ml.png">MILO Uống liền 110ml</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL- Bịch tiết kiệm 180ml.png">MILO Bịch tiết kiệm 180ml</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL- bột gói sữa 3 trong 1 330g.png">MILO Bột gói sữa 3 trong 1 330g</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL- Bột gói sữa 3 trong 1 22g.png">MILO Bột gói sữa 3 trong 1 22g</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL- teen x2 protein canxi hộp giấy.png">MILO Teen x2 protein canxi (hộp giấy)</a></li></ul>
+                    </div>
+                  </li>
+                <li><a href="#">Bữa sáng đủ chất</a>
+                    <!-- CỘT 2: MENU PHỤ 2 -->
+                    <div class="submenu-2">
+                      <ul><li><a href="#" data-image="/img/Product/BSDC-Bột gói 1kg.png">MILO Bột gói 1kg</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSDC-Bột hũ nhựa.png">MILO Bột hũ nhựa</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL-Bột Hộp Giấy.png">MILO Bột hộp giấy</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/BSNL- uống liền 110ml.png">MILO Hộp uống liền</a></li></ul>
+                    </div>
+                  </li>
+                <li><a href="#">Ít đường</a>
+                    <!-- CỘT 2: MENU PHỤ 2 -->
+                    <div class="submenu-2">
+                      <ul><li><a href="#" data-image="/img/Product/ID-110ml.png">MILO Ít đường 110ml</a></li></ul>
+                      <ul><li><a href="#" data-image="/img/Product/ID- hộp.png">MILO Hộp ít đường</a></li></ul>
+                    </div>
+                  </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="#" class="nav">LIÊN HỆ</a></li>
+      </ul>
+      <li class="header-actions">
+        <div class="cart-wrapper">
+          <a href="#" class="header-icon" title="Giỏ hàng">
+            <i class="fas fa-shopping-cart"></i>
+          </a>
+          <div class="cart-dropdown">
+            <div class="cart-header">Giỏ hàng của bạn</div>
+            <div id="cart-items"></div>
+            <a href="#" class="cart-checkout">Xem giỏ hàng</a>
+          </div>
+        </div>
+      </li>
+      <div class="header-buttons">
+        <a href="#" class="btn-header">ĐĂNG NHẬP/ĐĂNG KÝ</a>
+      </div>
+      <div class="account-icon" style="display: none;">
+        <a href="#" class="header-icon" title="Tài khoản">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Product Hero -->
+<section class="hero-section">
+  <div class="hero-image">
+    <div class="main-img">
+      <img src="/img/Product/background.png" alt="" class="product-background"/>
+      <img
+        src="https://www.nestlemilo.com.vn/sites/default/files/2024-04/MILO-it-duong-110ml.png"
+        alt="MILO ÍT ĐƯỜNG 110ML"
+        class="product-image"
+      />
+    </div>
+    <div class="variant-icons">
+      <img src="https://www.nestlemilo.com.vn/sites/default/files/2024-04/MILO-it-duong-110ml.png" alt="icon variant" class="variant-icon" />
+    </div>
+  </div>
+  <div class="hero-text">
+    <div class="hero-title">
+      <span class="outlined-text">MILO HỘP</span><br />
+      <span class="title-accent">ÍT ĐƯỜNG</span><br />
+      <span class="title-sub">110ML<sup>*</sup></span>
+    </div>
+    <div class="hero-tags">
+      <span class="tag">ÍT ĐƯỜNG</span>
+    </div>
+    <div class="hero-description">
+      <p><strong>MILO ÍT ĐƯỜNG*: Thơm ngon mê ly – 95% bà mẹ thích từ lần thử đầu tiên!</strong></p>
+      <ul class="description-list">
+        <li>MILO Ít Đường công thức mới giảm 2️⃣5️⃣% đường so với MILO thường nhưng vẫn giữ trọn vị cacao đặc trưng được yêu thích.</li>
+        <li>Công thức Activ-GO độc quyền bổ sung thêm 7 loại vitamin và khoáng chất cần thiết cho bé.</li>
+      </ul>
+    </div>
+    <div class="product-info">
+      <p><strong>Trọng lượng:</strong> 110 ml </p>
+      <p><strong>Phân loại:</strong> Hộp giấy</p>
+      <p class="product-price"><strong>Giá: 7.000 VND</strong></p>
+      <button class="add-to-cart-btn" onclick="addToCart('MILO ÍT ĐƯỜNG 110ML', 7000)">
+        <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Ingredients Section -->
+<section class="ingredients animate-fadeUp">
+  <div class="ingredients-background">
+    <video autoplay loop muted playsinline poster="/img/Home-3 thành phần.mp4">
+      <source src="/img/Home-3 thành phần.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="container">
+    <h2>
+      <div class="bold-text">3 thành phần tự nhiên chính</div>
+      <div class="solid-text">của MILO</div>
+    </h2>
+    <div class="ingredient-items">
+      <div class="ingredient-item">
+        <img src="/img/Home-3-1.png" alt="Leaf Icon" />
+        <div class="ingredient-text">
+          <h3>Mầm lúa mạch nguyên cám</h3>
+          <p>Cung cấp nguồn năng lượng bền bỉ cho việc học tập, chơi thể thao và các hoạt động thể chất của con.</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <img src="/img/Home-3-2.png" alt="Milk Glass Icon" />
+        <div class="ingredient-text">
+          <h3>Bột sữa</h3>
+          <p>Bổ sung protein, vitamin và khoáng chất cần thiết cho con. Phần canh đỏ, bột sữa có gộp phấn tạo nên vị kem độc trưng của MILO.</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <img src="/img/Home-3-3.png" alt="Cocoa Icon" />
+        <div class="ingredient-text">
+          <h3>Bột cacao</h3>
+          <p>Quy trình lên men, rang, tách vỏ và xay thành bột cacao được đảm bảo mùi vị thuần chất cho con.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="btn-ingredients">Tìm Hiểu Thêm</a>
+  </div>
+</section>
+
+<!-- Did You Know -->
+<section class="did-you-know">
+  <div class="info-card">
+    <img src="https://www.nestlemilo.com.vn/themes/custom/milo/assets/images/didyouknow/bongden-lg.png" alt="Lightbulb" class="info-icon" />
+    <div class="info-content">
+      <div class="info-title">MẸ CÓ BIẾT?</div>
+      <div class="info-text">Bữa sáng đủ chất sẽ giúp bé phát triển trí tuệ và chiều cao vượt trội. Bên cạnh đó, kỹ năng giao tiếp và kỹ năng xã hội được phát triển tối đa, giúp con học tập hiệu quả hơn.</div>
+      <button class="info-button">Tìm Hiểu Thêm</button>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products animate-fadeUp">
+  <div class="container">
+    <h2>
+      <div class="outlined-text-3">BÍ KÍP GIÚP CON</div>
+      <div class="bold-text-3">NĂNG ĐỘNG CẢ NGÀY</div>
+    </h2>
+    <div class="cards">
+      <div class="card-milo">
+        <img src="/img/Product/BSDC-Bột gói 1kg.png" alt="MILO Bột gói 1KG" />
+        <div class="product-content">
+          <span class="product-label">BỮA SÁNG</span>
+          <h3>MILO BỘT GÓI 1KG</h3>
+          <p>1 kg<br>MILO Bột gói 1KG tiết kiệm là lựa chọn hoàn hảo dành cho các buổi chuyên nghiệp, phù hợp các chuỗi cửa hàng (làm bánh, quán ăn, thức uống, nhà hàng...) để thỏa sức sáng tạo vô vàn công thức mới lạ và thơm ngon cùng MILO.</p>
+          <p class="product-price"><strong>Giá: 220.000 VND</strong></p>
+          <button class="add-to-cart-btn" onclick="addToCart('MILO BỘT GÓI 1KG', 220000)">
+            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+      <div class="card-milo">
+        <img src="/img/Product/BSDC-Bột hũ nhựa.png" alt="MILO Bột hũ nhựa" />
+        <div class="product-content">
+          <span class="product-label">BỮA SÁNG</span>
+          <h3>MILO BỘT HŨ NHỰA</h3>
+          <p>400 gram<br>Sữa bột MILO nguyên chất hũ nhựa 400g tiện dụng. Mẹ dễ dàng pha đúng ý bé thích!</p>
+          <p class="product-price"><strong>Giá: 95.000 VND</strong></p>
+          <button class="add-to-cart-btn" onclick="addToCart('MILO BỘT HŨ NHỰA', 95000)">
+            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+      <div class="card-milo">
+        <img src="/img/Product/BSDC-Bột Hộp Giấy.png" alt="MILO Bột hộp giấy 285g" />
+        <div class="product-content">
+          <span class="product-label">BỮA SÁNG</span>
+          <h3>MILO BỘT HỘP GIẤY 285G</h3>
+          <p>285 gram<br>Sữa bột MILO nguyên chất hộp 285g tiện dụng. Mẹ dễ dàng pha đúng ý bé thích!</p>
+          <p class="product-price"><strong>Giá: 70.000 VND</strong></p>
+          <button class="add-to-cart-btn" onclick="addToCart('MILO BỘT HỘP GIẤY 285G', 70000)">
+            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+      <div class="card-milo">
+        <img src="/img/Product/BSDC-Hộp uống liền.png" alt="MILO Hộp uống liền 180ml" />
+        <div class="product-content">
+          <span class="product-label">BỮA SÁNG</span>
+          <h3>MILO HỘP UỐNG LIỀN</h3>
+          <p>180 ml<br>MILO hộp uống liền 180ml cung cấp đầy đủ dưỡng chất, cho con năng động xuyên suốt!</p>
+          <p class="product-price"><strong>Giá: 9.000 VND</strong></p>
+          <button class="add-to-cart-btn" onclick="addToCart('MILO HỘP UỐNG LIỀN', 9000)">
+            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="product-link">
+      <a href="#">Khám phá ngay!</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-container">
+    <ul>
+      <img src="/img/logo.png" alt="Milo Logo" class="footer-logo" />
+    </ul>
+    <div class="footer-links-sub1">
+      <ul>
+        <li><a href="#">THÀNH VIÊN GIA ĐÌNH MILO</a></li>
+        <li><a href="#">DINH DƯỠNG TRONG MILO</a></li>
+        <li><a href="#">CÔNG THỨC PHA MILO NGON NHƯ Ý</a></li>
+        <li><a href="#">NĂNG ĐỘNG VIỆT NAM</a></li>
+        <li><a href="#">MILO SPORTIFY</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-sub2">
+      <ul>
+        <li><a href="#">CÂU CHUYỆN MILO</a></li>
+        <li><a href="#">TIN TỨC MỚI</a></li>
+        <li><a href="#">CÂU HỎI THƯỜNG GẶP</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-sub3">
+      <h3>KẾT NỐI VỚI CHÚNG TÔI</h3>
+      <div class="social-media">
+        <a href="https://www.facebook.com/milovietnam/"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/channel/UCJ7zNfSPWv4GY8THKbxc36Q"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/milo_vietnam/"><i class="fab fa-instagram"></i></a>
+      </div>
+      <div class="footer-links-additional">
+        <a href="#">LIÊN HỆ</a>
+        <a href="#">ĐIỀU KHOẢN SỬ DỤNG</a>
+      </div>
+      <div class="footer-links-additional">
+        <a href="#">THÔNG BÁO VỀ COOKIES</a>
+        <a href="#">THÔNG BÁO VỀ QUYỀN RIÊNG TƯ</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">
+    <p>Copyright 2021 © Nestlé. All rights reserved</p>
+    <p class="product-info">
+      Thực phẩm bổ sung Thức uống lúa mạch NESTLÉ MILO<br>
+      Thực phẩm bổ sung Thức uống lúa mạch Nestlé MILO sữa 3 trong 1<br>
+      Thực phẩm bổ sung Sữa lúa mạch Nestlé MILO<br>
+      Thực phẩm bổ sung Sữa lúa mạch Nestlé MILO ít đường<br>
+      Thực phẩm bổ sung Thức uống lúa mạch NESTLÉ MILO (gói 1 kg)<br>
+      Thực phẩm bổ sung Sữa lúa mạch NESTLÉ MILO (210 ml)<br>
+      Thực phẩm bổ sung Sữa lúa mạch NESTLÉ MILO (lon 240 ml)<br>
+      Công ty TNHH Nestlé Việt Nam, Số 7, đường 17A, Khu công nghiệp Biên Hòa 2,<br>
+      Phường An Bình, TP. Biên Hòa, Tỉnh Đồng Nai
+    </p>
+  </div>
+</footer>
+
+  <script src="./Chi tiết sản phẩm.js"></script>
+</body>
+</html>

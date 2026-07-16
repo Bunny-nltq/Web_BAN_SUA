@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/Giao diện admin/Thông tin cá nhân admin/Thông tin cá nhân.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+          <a href="#" class="logo-container">
+            <img src="/img/logo.png" alt="Milo Logo" class="logo" />
+          </a>
+          <div class="main-menu">
+            <ul>
+              <li><a href="#" class="nav">QUẢN LÝ SẢN PHẨM</a></li>
+              <li><a href="#" class="nav">QUẢN LÝ ĐƠN HÀNG</a></li>
+              <li><a href="#" class="nav">QUẢN LÝ TÀI KHOẢN</a></li>
+            </ul>
+            <li class="header-actions">
+              <div class="account-icon">
+                <a href="#" class="header-icon" title="Tài khoản">
+                  <i class="fas fa-user"></i>
+                </a>
+                <div class="account-dropdown">
+                  <div class="account-header">Tài khoản</div>
+                  <a href="#" class="account-option">Thông tin cá nhân</a>
+                  <a href="#" class="account-option">Đăng xuất</a>
+                </div>
+              </div>
+            </li>
+          </div>
+        </div>
+      </header>
+    <!-- Admin Profile Section -->
+  <main class="admin-profile">
+    <h1 class="profile-title">Thông Tin Cá Nhân Admin</h1>
+    <div class="profile-info" id="profile-info">
+      <div class="profile-image-container">
+        <img src="" alt="Profile Image" class="profile-image" id="display-image">
+      </div>
+      <div class="profile-details">
+        <p><strong>Họ và Tên:</strong> <span id="display-name"></span></p>
+        <p><strong>Chức vụ:</strong> <span id="display-job-title"></span></p>
+        <p><strong>Căn cước công dân:</strong> <span id="display-citizen-id"></span></p>
+        <p><strong>Email:</strong> <span id="display-email"></span></p>
+        <p><strong>Số điện thoại:</strong> <span id="display-phone"></span></p>
+        <p><strong>Địa chỉ:</strong> <span id="display-address"></span></p>
+        <p><strong>Ngày sinh:</strong> <span id="display-dob"></span></p>
+        <p><strong>Phòng ban:</strong> <span id="display-department"></span></p>
+      </div>
+      <button class="edit-btn" onclick="showEditForm()">Chỉnh sửa</button>
+    </div>
+    <div class="profile-form" id="profile-form">
+      <h2 class="form-title">Chỉnh sửa thông tin cá nhân</h2>
+      <div class="form-group">
+        <label for="profile-image">Hình ảnh đại diện</label>
+        <input type="file" id="profile-image" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label for="profile-name">Họ và Tên *</label>
+        <input type="text" id="profile-name" required>
+      </div>
+      <div class="form-group">
+        <label for="profile-job-title">Chức vụ</label>
+        <input type="text" id="profile-job-title">
+      </div>
+      <div class="form-group">
+        <label for="profile-citizen-id">Căn cước công dân *</label>
+        <input type="text" id="profile-citizen-id" required>
+      </div>
+      <div class="form-group">
+        <label for="profile-email">Email *</label>
+        <input type="email" id="profile-email" required>
+      </div>
+      <div class="form-group">
+        <label for="profile-phone">Số điện thoại</label>
+        <input type="tel" id="profile-phone">
+      </div>
+      <div class="form-group">
+        <label for="profile-address">Địa chỉ</label>
+        <input type="text" id="profile-address">
+      </div>
+      <div class="form-group">
+        <label for="profile-dob">Ngày sinh</label>
+        <input type="date" id="profile-dob">
+      </div>
+      <div class="form-group">
+        <label for="profile-department">Phòng ban</label>
+        <input type="text" id="profile-department">
+      </div>
+      <div class="form-buttons">
+        <button class="action-btn save-btn" onclick="saveProfile()">Lưu</button>
+        <button class="action-btn cancel-btn" onclick="cancelEdit()">Hủy</button>
+      </div>
+    </div>
+  </main>
+  <!-- Footer -->
+<footer class="footer">
+</footer>
+<script type="module" src="/Giao diện admin/Thông tin cá nhân admin/Thông tin cá nhân.js"></script>z
+    
+</body>
+</html>

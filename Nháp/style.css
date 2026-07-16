@@ -1,0 +1,742 @@
+   /* CSS Reset */
+   @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+   /* CSS Reset */
+   * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+   }
+   
+   /* Base Styles */
+   body {
+     font-family: 'Roboto', sans-serif;
+     font-size: 16px;
+     line-height: 1.5;
+     color: #333333;
+     background-color: #f8f8f8;
+   }
+   
+   a {
+     text-decoration: none;
+     color: #ffffff;
+     transition: color 0.3s ease;
+   }
+   
+   .container {
+     width: 100%;
+     max-width: 1300px;
+     margin: 0 auto;
+     padding: 15px;
+   }
+   
+   /* Header Styles */
+   .header {
+     background-color: #13793a;
+     color: #ffffff;
+     position: sticky;
+     top: 0;
+     z-index: 100;
+     border-bottom: 5px solid #e3b41e;
+   }
+   
+   .header-container {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     padding: 0 50px;
+   }
+   
+   .logo-container {
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     margin-left: 30px;
+   }
+   
+   .logo {
+     width: 100px;
+   }
+   
+   /* MENU NGANG CHÍNH */
+   .main-menu {
+     background-color: #13793a;
+     display: flex;
+     align-items: center;
+   }
+   
+   .main-menu ul {
+     list-style: none;
+     display: flex;
+     margin: 0;
+     padding: 0;
+   }
+   
+   .main-menu ul li {
+     margin-left: 15px;
+     text-align: center;
+     margin-right: 20px;
+   }
+   
+   .main-menu ul li a {
+     display: block;
+     font-weight: 600;
+     cursor: pointer;
+     text-transform: uppercase;
+     padding: 12px 15px;
+     border-radius: 6px;
+     color: #fff;
+     transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+     text-decoration: none;
+   }
+   
+   .main-menu ul li:hover a {
+     background-color: #4b9b44;
+     color: #ffd700;
+     transform: scale(1.05);
+   }
+   
+   /* MEGA MENU */
+   .mega-menu {
+     position: absolute;
+     top: 75%;
+     left: 0;
+     width: 100%;
+     max-width: 100%;
+     background: #4b9b44;
+     padding: 20px;
+     z-index: 1000;
+     display: flex;
+     gap: 20px;
+     opacity: 0;
+     transition: opacity 0.3s ease, transform 0.3s ease;
+     transform: translateY(-10px);
+     pointer-events: none;
+     /* Xóa justify-content: center để sử dụng order thay vì căn giữa */
+   }
+   
+   .main-menu ul li:hover .mega-menu,
+   .mega-menu:hover {
+     opacity: 1;
+     transform: translateY(0);
+     pointer-events: auto;
+   }
+   
+   /* SUBMENU CỘT */
+   .submenu-1,
+   .submenu-2,
+   .image-container {
+     flex: 1;
+     min-width: 200px;
+     margin-left: 50px;
+   }
+   
+   .submenu-1 ul,
+   .submenu-2 ul {
+     list-style: none;
+     padding: 0;
+     margin: 0;
+   }
+   
+   .submenu-1 ul li a {
+     display: block;
+     padding: 20px;
+     margin-left: 100px;
+     font-size: 16px;
+     color: #fff !important;
+     text-decoration: none;
+     transition: background-color 0.3s ease, color 0.3s ease, padding-left 0.3s ease;
+     border-radius: 4px;
+     text-align: left;
+     width: 300px;
+   }
+   
+   .submenu-1 ul li:hover a {
+     background-color: #13793a;
+     width: fit-content;
+     color: #ffffff !important;
+     text-decoration: underline; /* Thêm gạch chân khi hover vào submenu-1 */
+   }
+   
+   .submenu-2 {
+     display: none;
+     opacity: 0;
+     transition: opacity 0.3s ease;
+     margin-left: 200px;
+     width: 1000px;
+   }
+   
+   .submenu-1 ul li:hover .submenu-2,
+   .submenu-2:hover {
+     display: block;
+     opacity: 1;
+   }
+   
+   .submenu-2 ul li a {
+     display: block;
+     padding: 10px;
+     font-size: 14px;
+     background-color: #4b9b44 !important;
+     text-decoration: none;
+     transition: background-color 0.3s ease, color 0.3s ease, padding-left 0.3s ease;
+     border-radius: 4px;
+     text-align: center;
+     padding: 10px;
+     margin-left: 200px;
+     margin-bottom: 5px;
+     text-decoration: none !important;
+   }
+   
+   .submenu-2 ul li:hover a {
+     background-color: #13793a !important;
+     color: #fff;
+     padding-left: 20px;
+     text-decoration: none !important;
+   }
+   
+   /* ----- HIỂN THỊ HÌNH ẢNH ------ */
+   .image-container {
+     opacity: 0;
+     transition: opacity 0.9s ease; /* Giữ thời gian opacity mượt mà */
+     order: 2; /* Đặt image-container sau submenu-2 để hiển thị bên phải */
+     display: flex; /* Sử dụng flex để căn giữa hình ảnh bên trong */
+     justify-content: center; /* Căn giữa hình ảnh theo chiều ngang */
+     align-items: center; /* Căn giữa hình ảnh theo chiều dọc */
+     flex: 0 1 auto; /* Giảm flex để image-container không chiếm quá nhiều không gian */
+   }
+   
+   .image-container.active {
+     display: flex; /* Giữ flex khi active để duy trì căn giữa hình ảnh */
+     opacity: 1;
+   }
+   
+   .image-container img {
+     width: 50%;
+     height: 70%;
+     object-fit: cover;
+     border-radius: 4px;
+     transition: transform 0.5s ease; /* Giữ thời gian transition để zoom mượt mà */
+     transform: scale(1);
+   }
+   
+   .image-container.active img {
+     transform: scale(1.2); /* Giữ hiệu ứng zoom rõ rệt */
+   }
+   
+   /* Header Actions */
+   .header-actions {
+   display: flex;
+   align-items: center;
+   gap: 1rem;
+   padding: 12px 15px;
+   }
+   
+   .header-icon {
+   color: #fff;
+   font-size: 1.25rem;
+   text-decoration: none;
+   transition: color 0.2s;
+   }
+   
+   .header-icon:hover {
+   color: #e0e0e0;
+   }
+   
+   .cart-wrapper {
+   position: relative;
+   }
+   
+   .cart-dropdown {
+   display: none;
+   position: absolute;
+   right: 0;
+   top: 2rem;
+   background-color: #fff;
+   color: #333;
+   border-radius: 0.375rem;
+   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+   width: 200px;
+   padding: 1rem;
+   z-index: 1000;
+   }
+   
+   .cart-wrapper:hover .cart-dropdown {
+   display: block;
+   }
+   
+   .cart-header {
+   font-weight: 600;
+   font-size: 1rem;
+   margin-bottom: 0.5rem;
+   }
+   
+   .cart-empty {
+   font-size: 0.875rem;
+   color: #6b7280;
+   margin-bottom: 0.5rem;
+   }
+   
+   .cart-checkout {
+   display: block;
+   text-align: center;
+   background-color: #1c9b34;
+   color: #fff;
+   padding: 0.5rem;
+   border-radius: 0.25rem;
+   text-decoration: none;
+   font-size: 0.875rem;
+   transition: background-color 0.2s;
+   }
+   
+   .cart-checkout:hover {
+   background-color: #188428;
+   }
+   
+   .auth-buttons,
+   .account-icon {
+   display: flex;
+   align-items: center;
+   }
+   
+   .btn-header {
+   font-size: 10px;
+   font-weight: 900;
+   background-color: #e3b41e;
+   color: #ffffff;
+   border: none;
+   text-align: center;
+   padding: 5px 10px;
+   margin-left: 5px;
+   border-radius: 100px;
+   text-decoration: none;
+   }
+   
+   .btn-header:hover {
+   background-color: #ffffff;
+   color: #13793a;
+   }
+   
+       /* HERO & FILTERS */
+       .milo-hero-filter {
+         text-align: center;
+         padding: 44px 0 28px 0;
+         position: relative;
+         background: linear-gradient(rgba(243, 243, 241, 0.8), rgba(243, 243, 241, 0.8));
+       }
+   
+       .hero-background {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         z-index: 0;
+       }
+   
+       .hero-background img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+       }
+   
+       .milo-hero-title {
+         margin-bottom: 22px;
+         text-transform: uppercase;
+         font-size: 2rem;
+         letter-spacing: 1px;
+         font-weight: 800;
+         line-height: 1.25;
+         color: #314038;
+         position: relative;
+         z-index: 1;
+       }
+   
+       .milo-filters {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 16px;
+         justify-content: center;
+         margin-bottom: 22px;
+         position: relative;
+         z-index: 1;
+       }
+   
+       .milo-filter-btn {
+         background: #e5eee2;
+         color: #26743d;
+         border: none;
+         border-radius: 22px;
+         font-weight: 700;
+         padding: 9px 28px;
+         font-size: 1rem;
+         cursor: pointer;
+         outline: none;
+         transition: background .2s, color .15s, box-shadow .15s;
+         box-shadow: 0 1px 6px rgba(49,64,56,0.05);
+       }
+   
+       .milo-filter-btn.selected,
+       .milo-filter-btn:hover {
+         background: #19b775;
+         color: #fff;
+       }
+   
+       /* PRODUCT GRID */
+       .milo-products-list-wrap {
+         max-width: 1200px;
+         margin: 0 auto;
+         padding: 38px 16px 12px;
+       }
+   
+       .milo-products-list-title {
+         display: flex;
+         justify-content: flex-start;
+         align-items: center;
+         font-weight: 600;
+         color: #0aad51;
+         margin-bottom: 14px;
+         font-size: 1.16rem;
+       }
+   
+       .milo-products-list {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+         gap: 36px 22px;
+       }
+   
+       .milo-product-card {
+         background: #fff;
+         border-radius: 20px;
+         box-shadow: 0 4px 22px 0px #bfc6a7bb;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         padding: 26px 20px 20px 20px;
+         position: relative;
+         transition: box-shadow .2s, transform .17s;
+         min-height: 350px;
+       }
+   
+       .milo-product-card:hover {
+         box-shadow: 0 8px 38px 0px #bfc6a7ee;
+         transform: translateY(-4px) scale(1.032);
+       }
+   
+       .milo-product-badge {
+         position: absolute;
+         left: 24px;
+         top: 13px;
+         background: #0aad51;
+         color: #fff;
+         font-size: 12px;
+         font-weight: 700;
+         padding: 4px 12px;
+         border-radius: 5px;
+         letter-spacing: .03em;
+       }
+   
+       .milo-badge-low_sugar { background: #19b775; }
+       .milo-badge-energy { background: #0aad51; }
+       .milo-badge-breakfast { background: #aaa740; }
+       .milo-badge-sport { background: #314038; }
+   
+       .milo-product-card img {
+         width: 90px;
+         height: 120px;
+         object-fit: contain;
+         margin: 9px auto 0;
+         display: block;
+         background: #def5e7;
+         border-radius: 12px;
+         padding: 6px 0;
+       }
+   
+       .milo-product-card h3 {
+         margin: 19px 0 7px 0;
+         font-size: 17px;
+         font-weight: 700;
+         min-height: 38px;
+         color: #26743d;
+         letter-spacing: .025em;
+       }
+   
+       .milo-prod-type {
+         color: #aaa740;
+         font-size: 13.5px;
+         font-weight: 600;
+         margin-bottom: 7px;
+         text-transform: uppercase;
+       }
+   
+       .milo-product-card p {
+         color: #314038bb;
+         font-size: 14px;
+         margin: 0 0 6px 0;
+       }
+
+    /* ================== Ingredients Section ================ */
+    .ingredients {
+      position: relative;
+      padding: 60px 0;
+      background-color: #000000;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .ingredients-background{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ingredients-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .ingredients-background::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .ingredients .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ingredients h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .ingredients .bold-text{
+      font-weight: 600;
+      font-style: italic;
+      color: white;
+      letter-spacing: .02em;
+      font-size: 39px;
+      line-height: 60px;
+      text-transform: uppercase;
+      text-shadow:
+    1px 0 white,
+   -1px 0 white,
+    0 1px white,
+    0 -1px white,
+    1px 1px white,
+   -1px -1px white;
+    }
+
+    .solid-text {
+      font-size: 42px;
+    font-weight: 900;
+    letter-spacing: .02em;
+    color: #2f2f2f;
+    font-style: italic;
+    text-transform: uppercase;
+    margin: 0;
+    padding-bottom: 25px;
+    text-shadow: 1px 0 white, -1px 0 white, 0 1px white, 0 -1px white, 1px 1px white, -1px -1px white
+   }
+
+    .ingredient-items {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .ingredient-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+      max-width: 400px;
+      width: 100%;
+      margin-right: 50px;
+      padding: 10px;
+    }
+
+    .ingredient-item img {
+      display: flex;
+      margin-bottom: 10px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .ingredient-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      margin-right: 10px;
+      width: 200px;
+    }
+    
+    .ingredient-item h3 {
+      font-size: 1rem;
+      line-height: 1;
+      font-weight: 900;
+      width: 300px;
+      color: #13793a;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-style: italic;
+      font-size: 36px;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .ingredient-item p {
+      display: inline-block;
+      font-size: 1rem;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .ingredient-item p {
+      font-size: 1rem;
+      color: #ffffff;
+      line-height: 1.6;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      margin: 0;
+    }
+
+    .btn-ingredients {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: #13793a;
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 100px;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      margin-top: 40px;
+    }
+
+    .btn-ingredients:hover {
+      background-color: #ffffff;
+      color: #13793a;
+      border: 2px solid #13793a;
+    }
+
+
+
+ /* ======================= Footer Styles ====================== */
+ .footer {
+  background-color: #13793a;
+  color: #ffffff;
+  padding: 40px 0 0;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding: 0 50px;
+}
+
+.footer-logo {
+  width: 150px;
+  margin-bottom: 20px;
+  padding: 10px;
+  border-radius: 50%;
+  margin-left: 30px;
+}
+
+h3 {
+  margin-bottom: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.footer ul {
+  list-style-type: none;
+}
+
+.footer li {
+  margin-bottom: 10px;
+}
+
+.footer a {
+  color: #ffffff;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+.footer-links-sub1 ul li a {
+  font-size: 16px;
+  font-weight: 900;
+  width: 250px;
+}
+
+.footer-links-additional {
+  width: 400px;
+}
+
+.footer-links-additional a{
+  font-size: 10px;
+  padding-right: 10px;
+  padding-bottom: 5px;
+  display: inline-block;
+  font-weight: 500;
+  width: 120px;
+
+}
+.social-media {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.social-media a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.social-media a:hover {
+  background-color: #ffffff;
+  color: #13793a;
+  text-decoration: none;
+}
+
+.copyright {
+  background-color: #ffffff;
+  color: rgba(130, 127, 127, 0.759);
+  text-align: right;
+  margin-top: 30px;
+  padding-top: 50px;
+  padding-right: 250px;
+  border-top: 7px solid #e3b41e;
+  font-size: 12px;
+}

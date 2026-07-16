@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUẢN LÝ ĐƠN HÀNG</title>
+    <link rel="stylesheet" href="/Giao diện admin/Quản lý đơn hàng/Đơn hàng.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+        <!-- Header -->
+        <header class="header">
+          <div class="container header-container">
+            <a href="#" class="logo-container">
+              <img src="/img/logo.png" alt="Milo Logo" class="logo" />
+            </a>
+            <div class="main-menu">
+              <ul>
+                <li><a href="#" class="nav">TRANG CHỦ</a></li>
+                <li><a href="#" class="nav">QUẢN LÝ SẢN PHẨM</a></li>
+                <li><a href="#" class="nav">QUẢN LÝ ĐƠN HÀNG</a></li>
+                <li><a href="#" class="nav">QUẢN LÝ TÀI KHOẢN</a></li>
+              </ul>
+              <li class="header-actions">
+                <div class="account-icon">
+                  <a href="#" class="header-icon" title="Tài khoản">
+                    <i class="fas fa-user"></i>
+                  </a>
+                  <div class="account-dropdown">
+                    <div class="account-header">Tài khoản</div>
+                    <a href="/Thông tin cá nhân/Thông tin.html" class="account-option">Thông tin cá nhân</a>
+                    <a href="#" class="account-option">Đăng xuất</a>
+                  </div>
+                </div>
+              </li>
+            </div>
+          </div>
+        </header>
+      
+        <!-- Order Management Section -->
+        <main class="order-management">
+          <h1 class="management-title">Quản lý đơn hàng</h1>
+          <div class="management-controls">
+            <select class="filter-select" onchange="filterOrders()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="Chờ xử lý">Chờ xử lý</option>
+              <option value="Đang giao">Đang giao</option>
+              <option value="Hoàn thành">Hoàn thành</option>
+              <option value="Đã hủy">Đã hủy</option>
+            </select>
+          </div>
+          <div class="management-form" id="order-form">
+            <h2 class="form-title">Chi tiết đơn hàng</h2>
+            <input type="hidden" id="order-id">
+            <div class="form-group readonly">
+              <label for="order-number">Mã đơn hàng</label>
+              <input type="text" id="order-number" readonly>
+            </div>
+            <div class="form-group readonly">
+              <label for="order-customer">Khách hàng</label>
+              <input type="text" id="order-customer" readonly>
+            </div>
+            <div class="form-group readonly">
+              <label for="order-email">Email</label>
+              <input type="text" id="order-email" readonly>
+            </div>
+            <div class="form-group readonly">
+              <label for="order-phone">Số điện thoại</label>
+              <input type="text" id="order-phone" readonly>
+            </div>
+            <div class="form-group readonly">
+              <label for="order-address">Địa chỉ</label>
+              <input type="text" id="order-address" readonly>
+            </div>
+            <div class="form-group readonly">
+              <label for="order-date">Ngày đặt hàng</label>
+              <input type="text" id="order-date" readonly>
+            </div>
+            <div class="form-group readonly">
+              <label for="order-total">Tổng tiền</label>
+              <input type="text" id="order-total" readonly>
+            </div>
+            <div class="form-group">
+              <label for="order-status">Trạng thái *</label>
+              <select id="order-status" required>
+                <option value="Chờ xử lý">Chờ xử lý</option>
+                <option value="Đang giao">Đang giao</option>
+                <option value="Hoàn thành">Hoàn thành</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Sản phẩm trong đơn hàng</label>
+              <table class="order-items-table">
+                <thead>
+                  <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Giá</th>
+                    <th>Tổng</th>
+                  </tr>
+                </thead>
+                <tbody id="order-items">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+            <div class="form-buttons">
+              <button class="action-btn save-btn" onclick="updateOrder()">Lưu</button>
+              <button class="action-btn cancel-btn" onclick="hideForm()">Hủy</button>
+            </div>
+          </div>
+          <table class="management-table">
+            <thead>
+              <tr>
+                <th>Mã đơn hàng</th>
+                <th>Khách hàng</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Địa chỉ</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Ngày đặt</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="order-table">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </main>
+      
+        <!-- Footer -->
+        <footer class="footer">
+        </footer>
+        <script type="module" src="/Giao diện admin/Quản lý đơn hàng/Đơn hàng.js"></script>
+</body>
+</html>
